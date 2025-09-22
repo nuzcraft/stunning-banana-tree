@@ -34,6 +34,7 @@ local levelThresholds = {
 --- @field damageTaken integer
 --- @field floorsDescended integer
 --- @field xpCollected integer
+--- @field coinsCollected integer
 
 --- @class Game : Object
 --- @field depth integer
@@ -52,6 +53,7 @@ function Game:__new(seed)
    self.turns = 0
    self.kickmode = "Kicking"
    self.xp = 0
+   self.coins = 0
    self.level = 1
    self.levelThreshold = levelThresholds[self.level]
    self.skillPoints = 0
@@ -66,6 +68,7 @@ function Game:__new(seed)
       damageTaken = 0,
       floorsDescended = 0,
       xpCollected = 0,
+      coinsCollected = 0,
    }
    self.scale = 1.0
 end

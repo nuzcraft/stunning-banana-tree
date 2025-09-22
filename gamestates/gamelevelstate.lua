@@ -107,13 +107,14 @@ function GameLevelState:draw(primary, secondary)
    local depthString = string.format("Depth:" .. Game.depth)
    self.display:putString(1, 2, depthString, WHITE)
 
-   self.display:putString(math.max(#healthString, #depthString) + 2, 1, "LVL:" .. Game.level, GREEN)
+   self.display:putString(math.max(#healthString, #depthString) + 3, 1, "LVL:" .. Game.level, GREEN)
    self.display:putString(
-      math.max(#healthString, #depthString) + 2,
+      math.max(#healthString, #depthString) + 3,
       2,
       "XP:" .. Game.xp .. "/" .. Game.levelThreshold,
       CYAN
    )
+   self.display:putString(math.max(#healthString, #depthString) + 3, 3, "Coins:" .. Game.coins, YELLOW)
    -- self.display:putString(1, 1, "FPS: " .. love.timer.getFPS(), WHITE, nil, nil, "right", self.display.width)
    self.display:putString(-1, 2, "Turns:" .. Game.turns, WHITE, nil, nil, "right", self.display.width)
    local kickmodeColor = ORANGE
@@ -167,7 +168,7 @@ local keybindOffsets = {
 -- the level. This is a similar pattern to the example KoboldController.
 function GameLevelState:keypressed(key, scancode)
    -- handles opening geometer for us
-   -- spectrum.LevelState.keypressed(self, key, scancode)
+   spectrum.LevelState.keypressed(self, key, scancode)
 
    local decision = self.decision
    if not decision then return end

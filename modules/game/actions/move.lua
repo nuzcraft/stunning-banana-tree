@@ -24,9 +24,14 @@ end
 --- @param level Level
 --- @param destination Vector2
 function Move:perform(level, destination)
-   local collectTarget = level:query(prism.components.XP):at(destination:decompose()):first()
-   local collect = prism.actions.Collect(self.owner, collectTarget)
-   if level:canPerform(collect) and self.owner:has(prism.components.XPCollector) then level:perform(collect) end
+   local collectXPTarget = level:query(prism.components.XP):at(destination:decompose()):first()
+   local collectXP = prism.actions.CollectXP(self.owner, collectXPTarget)
+   if level:canPerform(collectXP) and self.owner:has(prism.components.XPCollector) then level:perform(collectXP) end
+   local collectCoinTarget = level:query(prism.components.Coin):at(destination:decompose()):first()
+   local collectCoin = prism.actions.CollectCoin(self.owner, collectCoinTarget)
+   if level:canPerform(collectCoin) and self.owner:has(prism.components.CoinCollector) then
+      level:perform(collectCoin)
+   end
 
    level:moveActor(self.owner, destination)
 end

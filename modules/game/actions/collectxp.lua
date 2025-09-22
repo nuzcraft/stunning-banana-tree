@@ -1,15 +1,15 @@
 local Log = prism.components.Log
 
-local CollectTarget = prism.Target():with(prism.components.XP):range(1)
+local CollectXPTarget = prism.Target():with(prism.components.XP):range(1)
 
---- @class Collect : Action
---- @overload fun(owner: Actor, xp: Actor): Descend
-local Collect = prism.Action:extend "Collect"
-Collect.targets = { CollectTarget }
+--- @class CollectXP : Action
+--- @overload fun(owner: Actor, xp: Actor)
+local CollectXP = prism.Action:extend "CollectXP"
+CollectXP.targets = { CollectXPTarget }
 
 ---@param level Level
 ---@param xp Actor
-function Collect:perform(level, xp)
+function CollectXP:perform(level, xp)
    local xpComponent = xp:get(prism.components.XP)
    local xpAmount = 0
    if xpComponent then xpAmount = xpComponent.amount end
@@ -27,4 +27,4 @@ function Collect:perform(level, xp)
    end
 end
 
-return Collect
+return CollectXP
