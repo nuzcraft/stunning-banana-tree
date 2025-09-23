@@ -6,6 +6,7 @@ local Name = prism.components.Name
 local Die = prism.Action:extend("Die")
 
 local walkmask = prism.Collision.createBitmaskFromMovetypes { "walk" }
+local flymask = prism.Collision.createBitmaskFromMovetypes { "fly" }
 
 function Die:perform(level)
    local x, y = self.owner:getPosition():decompose()
@@ -32,11 +33,25 @@ function Die:perform(level)
    table.sort(dropcells, distanceSorting)
 
    local deadPosCellMask = level:getCell(x, y):getCollisionMask()
-   if prism.Collision.checkBitmaskOverlap(walkmask, deadPosCellMask) and dropTable then
-      local drops = dropTable:getDrops(level.RNG)
-      for _, drop in ipairs(drops) do
-         local vec = table.remove(dropcells, 1).pos
-         if vec then level:addActor(drop, vec.x, vec.y) end
+   if dropTable then
+      if prism.Collision.checkBitmaskOverlap(walkmask, deadPosCellMask) then
+         local drops = dropTable:getDrops(level.RNG)
+         for _, drop in ipairs(drops) do
+            local vec = table.remove(dropcells, 1).pos
+            if vec then level:addActor(drop, vec.x, vec.y) end
+         end
+      elseif prism.Collision.checkBitmaskOverlap(flymask, deadPosCellMask) then
+         local drops = dropTable:getDrops(level.RNG)
+         for _, drop in ipairs(drops) do
+            if drop:getName() == "XP" then
+               local amt = drop:get(prism.components.XP).amount
+               drop = prism.actors.Coin()
+               if amt > 1 then drop = prism.actors.Coin2() end
+               drop:get(prism.components.Coin).amount = amt
+               local vec = table.remove(dropcells, 1).pos
+               if vec then level:addActor(drop, vec.x, vec.y) end
+            end
+         end
       end
    end
 

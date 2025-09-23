@@ -121,6 +121,16 @@ function GameOverState:draw()
       "right",
       self.display.width
    )
+   self.display:putString(
+      0,
+      midpoint + 5,
+      "Coins Collected: " .. Game.stats.coinsCollected,
+      DARKGRAY,
+      nil,
+      nil,
+      "right",
+      self.display.width
+   )
    self.display:draw()
    cam:pop()
 end
